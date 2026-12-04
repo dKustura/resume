@@ -8,7 +8,7 @@
 
 ## Summary
 
-Senior software engineer with 7+ years building complex web applications in React and TypeScript, with full-stack experience in Node.js and .NET. Currently building an AI-enhanced no-code platform — logic editors, real-time updates and CKEditor-based rich-text authoring — and working AI-first day to day with Claude Code.
+AI-native senior software engineer with 7+ years building complex web applications in React and TypeScript, with full-stack experience in Node.js and .NET. Currently building an AI-enhanced no-code platform — logic editors, real-time updates and CKEditor-based rich-text authoring — and working AI-first day to day with Claude Code.
 
 ---
 
@@ -16,13 +16,13 @@ Senior software engineer with 7+ years building complex web applications in Reac
 
 ### Senior Fullstack Engineer — [Neota Logic](https://neota.com)
 
-`Sep 2026 – Present` · React · TypeScript · GraphQL · Apollo · Tailwind CSS · CKEditor · Storybook · Scala · Play Framework · PostgreSQL
+`Sep 2026 – Present` · Claude Code · Claude API · React · TypeScript · GraphQL · Apollo · CKEditor · Scala · Play Framework · PostgreSQL
 
 - Moved into a full-stack role, building backend services in Scala and Play Framework on PostgreSQL while continuing to own core front-end functionality of the no-code platform.
 
 ### Senior Frontend Engineer — [Neota Logic](https://neota.com)
 
-`Sep 2022 – Aug 2026` · React · TypeScript · GraphQL · Apollo · Tailwind CSS · CKEditor · Storybook
+`Sep 2022 – Aug 2026` · Claude Code · Claude API · React · TypeScript · GraphQL · Apollo · Tailwind CSS · CKEditor · Storybook
 
 - No-code platform that lets lawyers, accountants, compliance officers, consultants, and other non-programmers build web applications.
 - Development and maintenance of the core front-end functionality — theming, building blocks, logic editors, authoring utilities, real-time updates, and validation.
@@ -30,7 +30,7 @@ Senior software engineer with 7+ years building complex web applications in Reac
 
 ### Founder — [Codequst](https://codequst.com)
 
-`Jul 2022 – Present` · React · TypeScript · GraphQL · .NET · Node.js · NestJS · Storybook · Cloudflare
+`Jul 2022 – Present` · Claude Code · React · TypeScript · GraphQL · .NET · Node.js · NestJS · Storybook · Cloudflare
 
 - Running my own software agency, delivering client projects including a real-time, web-based IDE for a no-code platform.
 - Also working on launching a product of my own.

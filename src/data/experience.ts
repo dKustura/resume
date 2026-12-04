@@ -10,13 +10,13 @@ export const experience: ExperienceEntry[] = [
         role: 'Senior Fullstack Engineer',
         period: 'Sep 2026 – Present',
         tech: [
+          'Claude Code',
+          'Claude API',
           'React',
           'TypeScript',
           'GraphQL',
           'Apollo',
-          'Tailwind CSS',
           'CKEditor',
-          'Storybook',
           'Scala',
           'Play Framework',
           'PostgreSQL',
@@ -29,6 +29,8 @@ export const experience: ExperienceEntry[] = [
         role: 'Senior Frontend Engineer',
         period: 'Sep 2022 – Aug 2026',
         tech: [
+          'Claude Code',
+          'Claude API',
           'React',
           'TypeScript',
           'GraphQL',
@@ -54,6 +56,7 @@ export const experience: ExperienceEntry[] = [
         role: 'Founder',
         period: 'Jul 2022 – Present',
         tech: [
+          'Claude Code',
           'React',
           'TypeScript',
           'GraphQL',
