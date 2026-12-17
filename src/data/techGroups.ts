@@ -1,3 +1,6 @@
+import { experience } from './experience'
+import { projects } from './projects'
+import { research } from './research'
 import type { TechGroup, TechItem } from './types'
 
 export const techGroups: TechGroup[] = [
@@ -73,6 +76,13 @@ export const techGroups: TechGroup[] = [
     ],
   },
 ]
+
+/** Tech on at least one entry: picking anything else in the Technologies filter would match nothing */
+export const usedTechNames = new Set<string>([
+  ...experience.flatMap((entry) => entry.roles.flatMap((role) => role.tech ?? [])),
+  ...projects.flatMap((project) => project.tech ?? []),
+  ...research.flatMap((paper) => paper.tech ?? []),
+])
 
 /** Lets entry pills reuse the icons from the Technologies list */
 export const techByName = new Map<string, TechItem>(

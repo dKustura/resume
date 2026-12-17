@@ -1,5 +1,18 @@
 ---
 import { personal } from '../../data'
+
+const { summary, summaryHighlights } = personal
+
+// Fail the build rather than quietly losing emphasis (e.g. "no-code" typed with a plain hyphen)
+const missingHighlights = summaryHighlights.filter((phrase) => !summary.includes(phrase))
+if (missingHighlights.length > 0) {
+  throw new Error(`summaryHighlights not found in the summary: ${missingHighlights.join(', ')}`)
+}
+
+// Splitting on a captured group keeps the highlights in the result
+const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const highlightPattern = new RegExp(`(${summaryHighlights.map(escapeRegExp).join('|')})`)
+const parts = summary.split(highlightPattern)
 ---
 
 <!-- The opening paragraph reads as the summary on its own; the heading is for screen readers -->
@@ -10,6 +23,14 @@ import { personal } from '../../data'
 >
   <h2 id="summary-heading" class="sr-only">Summary</h2>
   <p class="max-w-prose text-base leading-relaxed text-pretty text-neutral-700 dark:text-neutral-300">
-    {personal.summary}
+    {
+      parts.map((part) =>
+        summaryHighlights.includes(part) ? (
+          <strong class="font-semibold text-neutral-900 dark:text-neutral-100">{part}</strong>
+        ) : (
+          part
+        ),
+      )
+    }
   </p>
 </section>

@@ -8,11 +8,17 @@ export type IconType =
   | 'healthcare'
   | 'cloud'
 
+export interface Bullet {
+  text: string
+  /** Tech from the role's list that this line shows in use; picking it in the Technologies filter marks the line */
+  tech?: string[]
+}
+
 export interface ExperienceRole {
   role: string
   period: string
   tech?: string[]
-  bullets?: string[]
+  bullets?: Bullet[]
 }
 
 export interface ExperienceEntry {
@@ -61,6 +67,9 @@ export interface Personal {
   name: string
   title: string
   summary: string
+  /** Phrases in the summary that get emphasis; each must match its text exactly */
+  summaryHighlights: string[]
+  location: string
   email: string
   linkedin: string
   github: string

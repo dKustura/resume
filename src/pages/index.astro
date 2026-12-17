@@ -40,7 +40,7 @@ import { education, experience, projects, research, techGroups } from '../data'
           id="experience"
           class="scroll-mt-14 divide-y divide-neutral-200 border-b border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800"
         >
-          <SectionHeading eyebrow="Career" title="Work Experience" />
+          <SectionHeading title="Work experience" />
           {experience.map((item) => <ExperienceItem {...item} />)}
         </section>
 
@@ -48,12 +48,12 @@ import { education, experience, projects, research, techGroups } from '../data'
           id="projects"
           class="scroll-mt-14 divide-y divide-neutral-200 border-b border-neutral-200 dark:divide-neutral-800 dark:border-neutral-800"
         >
-          <SectionHeading eyebrow="Other Work" title="Side Projects" />
+          <SectionHeading title="Side projects" />
           {projects.map((item) => <ProjectItem {...item} />)}
         </section>
 
         <section id="research" class="scroll-mt-14 divide-y divide-neutral-200 dark:divide-neutral-800">
-          <SectionHeading eyebrow="Academic" title="Research" />
+          <SectionHeading title="Research" />
           {research.map((item) => <ResearchItem {...item} />)}
         </section>
       </main>

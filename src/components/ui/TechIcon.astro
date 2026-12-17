@@ -17,6 +17,8 @@ const icon = (simpleIcons as Record<string, SimpleIcon | undefined>)[exportName]
 // Monochrome by default; the brand colour fades in when the pill is hovered or
 // active. Near-black brands (Next.js, Express, .NET…) would vanish on the dark
 // theme, so they stay monochrome there.
+// The resting fade is a translucent fill rather than opacity: an opacity transition moves the
+// icon onto its own layer and back, and it visibly jumps by a subpixel when it does.
 const brandColor = icon ? `#${icon.hex}` : 'currentColor'
 const brandColorOnDark = icon && isDarkColor(icon.hex) ? 'currentColor' : brandColor
 ---
@@ -29,10 +31,10 @@ const brandColorOnDark = icon && isDarkColor(icon.hex) ? 'currentColor' : brandC
       aria-hidden="true"
       style={`--brand-light: ${brandColor}; --brand-dark: ${brandColorOnDark}`}
       class:list={[
-        'shrink-0 fill-current opacity-60 transition',
+        'shrink-0 fill-current/60 transition-[fill]',
         '[--brand:var(--brand-light)] dark:[--brand:var(--brand-dark)]',
-        'group-hover:fill-(--brand) group-hover:opacity-100',
-        'group-data-active:fill-(--brand) group-data-active:opacity-100',
+        'group-hover:fill-(--brand)',
+        'group-data-active:fill-(--brand)',
         className,
       ]}
     >

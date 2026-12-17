@@ -1,36 +1,13 @@
 ---
 import { CompanyIcon, ExternalIcon } from '../ui'
 import type { ExperienceEntry } from '../../data'
+import { formatDuration } from '../../lib/duration'
 import RoleDetails from './RoleDetails.astro'
 import { filterableClass } from './filterable'
 
 type Props = ExperienceEntry
 
 const { company, companyUrl, iconType, note, roles } = Astro.props
-
-const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
-
-// "Sep 2022" → months since year 0; "Present" is the build month
-const toMonthIndex = (text: string) => {
-  if (text === 'Present') {
-    const now = new Date()
-    return now.getFullYear() * 12 + now.getMonth()
-  }
-  const [month, year] = text.split(' ')
-  return Number(year) * 12 + MONTHS.indexOf(month)
-}
-
-const plural = (n: number, unit: string) => `${n} ${unit}${n === 1 ? '' : 's'}`
-
-// LinkedIn-style duration ("4 yrs 2 mos"), counting both end months
-const formatDuration = (from: string, to: string) => {
-  const total = toMonthIndex(to) - toMonthIndex(from) + 1
-  const years = Math.floor(total / 12)
-  const months = total % 12
-  return [years && plural(years, 'yr'), months && plural(months, 'mo')]
-    .filter(Boolean)
-    .join(' ')
-}
 
 const isGrouped = roles.length > 1
 const start = roles[roles.length - 1].period.split(' – ')[0]

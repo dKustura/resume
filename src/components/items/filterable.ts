@@ -1,3 +1,5 @@
-/** Classes for entries the tech filter can fade out (driven by the script in TechGrid.astro) */
-export const filterableClass =
-  'transition-[opacity,filter] duration-300 data-dimmed:opacity-30 data-dimmed:grayscale'
+/**
+ * Classes for entries the tech filter can scroll to (driven by the script in TechGrid.astro).
+ * The scroll margin clears the 3.5rem sticky header with room to spare.
+ */
+export const filterableClass = 'scroll-mt-20'

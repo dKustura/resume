@@ -22,7 +22,10 @@ export const experience: ExperienceEntry[] = [
           'PostgreSQL',
         ],
         bullets: [
-          'Moved into a full-stack role. Now building backend services in Scala and Play Framework on PostgreSQL, while still owning the core front end of the no‑code platform.',
+          {
+            text: 'Moved into a full-stack role. Now building backend services in Scala and Play Framework on PostgreSQL, while still owning the core front end of the no‑code platform.',
+            tech: ['Scala', 'Play Framework', 'PostgreSQL', 'React', 'TypeScript', 'GraphQL', 'Apollo'],
+          },
         ],
       },
       {
@@ -40,9 +43,15 @@ export const experience: ExperienceEntry[] = [
           'Storybook',
         ],
         bullets: [
-          'No-code platform that lets lawyers, accountants, compliance officers, consultants, and other non-programmers build web applications.',
-          'Built and maintained the core front end: theming, building blocks, logic editors, authoring utilities, real-time updates, and validation.',
-          'Built rich-text editing on CKEditor, with custom interactive and dynamic components that tie document content to the business logic behind it.',
+          { text: 'No-code platform that lets lawyers, accountants, compliance officers, consultants, and other non-programmers build web applications.' },
+          {
+            text: 'Built and maintained the core front end: theming, building blocks, logic editors, authoring utilities, real-time updates, and validation.',
+            tech: ['React', 'TypeScript', 'Tailwind CSS', 'GraphQL', 'Apollo', 'Storybook'],
+          },
+          {
+            text: 'Built rich-text editing on CKEditor, with custom interactive and dynamic components that tie document content to the business logic behind it.',
+            tech: ['CKEditor', 'React', 'TypeScript'],
+          },
         ],
       },
     ],
@@ -67,8 +76,8 @@ export const experience: ExperienceEntry[] = [
           'Cloudflare',
         ],
         bullets: [
-          'Running my own software agency. Client work includes a real-time, web-based IDE for a no‑code platform.',
-          'Also getting a product of my own ready to launch.',
+          { text: 'Running my own software agency. Client work includes a real-time, web-based IDE for a no‑code platform.' },
+          { text: 'Also getting a product of my own ready to launch.' },
         ],
       },
     ],
@@ -91,9 +100,15 @@ export const experience: ExperienceEntry[] = [
           'Storybook',
         ],
         bullets: [
-          'Digital health platform that hospitals use to manage patient data and appointments.',
-          "Led the frontend implementation of Medical ID OCR scanning on dedicated hospital terminals. Staff scan a patient's ID at the station and it's digitized in seconds, instead of someone typing the details in by hand.",
-          'Built and improved dashboards for patients and staff, data management interfaces, and the clinical forms used in day-to-day hospital work.',
+          { text: 'Digital health platform that hospitals use to manage patient data and appointments.' },
+          {
+            text: "Led the frontend implementation of Medical ID OCR scanning on dedicated hospital terminals. Staff scan a patient's ID at the station and it's digitized in seconds, instead of someone typing the details in by hand.",
+            tech: ['React', 'TypeScript', 'Next.js'],
+          },
+          {
+            text: 'Built and improved dashboards for patients and staff, data management interfaces, and the clinical forms used in day-to-day hospital work.',
+            tech: ['React', 'TypeScript', 'Next.js', 'GraphQL'],
+          },
         ],
       },
     ],
@@ -117,8 +132,11 @@ export const experience: ExperienceEntry[] = [
           'Docker',
         ],
         bullets: [
-          'Built and maintained the internal tools used to manage SMS services at Infobip, a large CPaaS company.',
-          'Worked on routing, billing, analytics, and internal user configuration for one of the core product lines.',
+          {
+            text: 'Built and maintained the internal tools used to manage SMS services at Infobip, a large CPaaS company.',
+            tech: ['React', 'Redux', 'TypeScript', '.NET', 'MS SQL Server'],
+          },
+          { text: 'Worked on routing, billing, analytics, and internal user configuration for one of the core product lines.' },
         ],
       },
     ],
@@ -142,8 +160,11 @@ export const experience: ExperienceEntry[] = [
           'MySQL',
         ],
         bullets: [
-          'Built web applications for automotive OEMs, including Ford and Daimler/Mercedes-Benz.',
-          'Projects included vehicle and parts management systems, manufacturing pipeline tools, and related internal platforms.',
+          {
+            text: 'Built web applications for automotive OEMs, including Ford and Daimler/Mercedes-Benz.',
+            tech: ['React', 'Redux', 'TypeScript', 'Material UI', '.NET', 'MySQL'],
+          },
+          { text: 'Projects included vehicle and parts management systems, manufacturing pipeline tools, and related internal platforms.' },
         ],
       },
     ],

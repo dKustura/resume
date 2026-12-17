@@ -1,6 +1,6 @@
 ---
 import { TechPill } from '../ui'
-import type { TechGroup } from '../../data'
+import { usedTechNames, type TechGroup } from '../../data'
 
 type Props = {
   groups: TechGroup[]
@@ -15,7 +15,8 @@ const { groups, variant } = Astro.props
 
 const isFilter = variant === 'filter'
 const Container = isFilter ? 'div' : 'details'
-const pillElement = isFilter ? 'button' : 'span'
+// In the filter, only tech that appears on an entry can be picked
+const isPickable = (name: string) => isFilter && usedTechNames.has(name)
 const techCount = groups.reduce((total, group) => total + group.items.length, 0)
 ---
 
@@ -73,7 +74,7 @@ const techCount = groups.reduce((total, group) => total + group.items.length, 0)
           <p class="text-xs text-neutral-400 dark:text-neutral-500">{group.label}</p>
           <div class="flex flex-wrap gap-1.5">
             {group.items.map((item) => (
-              <TechPill name={item.name} as={pillElement} />
+              <TechPill name={item.name} as={isPickable(item.name) ? 'button' : 'span'} />
             ))}
           </div>
         </div>
@@ -83,12 +84,13 @@ const techCount = groups.reduce((total, group) => total + group.items.length, 0)
 </Container>
 
 <script>
-  // Highlights the pills of every selected tech and fades the entries that use none of them
+  // Highlights the pills of every selected tech and marks the bullets that show one in use
 
   const activeTechs = new Set<string>()
 
   const filterButtons = [...document.querySelectorAll<HTMLButtonElement>('[data-tech-filter]')]
   const pills = [...document.querySelectorAll<HTMLElement>('[data-tech]')]
+  const bullets = [...document.querySelectorAll<HTMLElement>('[data-bullet-tech]')]
   const entries = [...document.querySelectorAll<HTMLElement>('[data-filterable]')]
   // Innermost entries (a role, project or paper) are what the hint counts
   const leafEntries = entries.filter((entry) => !entry.querySelector('[data-filterable]'))
@@ -101,24 +103,27 @@ const techCount = groups.reduce((total, group) => total + group.items.length, 0)
   const usesActiveTech = (entry: HTMLElement) =>
     [...entry.querySelectorAll<HTMLElement>('[data-tech]')].some(isActive)
 
+  const showsActiveTech = (bullet: HTMLElement) =>
+    (JSON.parse(bullet.dataset.bulletTech ?? '[]') as string[]).some((tech) => activeTechs.has(tech))
+
   const describeMatches = (count: number) => `${count} ${count === 1 ? 'match' : 'matches'}`
 
   const syncFilter = () => {
     const isFiltering = activeTechs.size > 0
 
     pills.forEach((pill) => pill.toggleAttribute('data-active', isActive(pill)))
+    bullets.forEach((bullet) => bullet.toggleAttribute('data-matched', showsActiveTech(bullet)))
     filterButtons.forEach((button) => button.setAttribute('aria-pressed', String(isActive(button))))
-
-    // Document order visits a company before its roles: when the whole company is
-    // faded, its roles are left alone so they don't fade twice
-    entries.forEach((entry) => {
-      const isInsideFaded = Boolean(entry.parentElement?.closest('[data-dimmed]'))
-      entry.toggleAttribute('data-dimmed', isFiltering && !isInsideFaded && !usesActiveTech(entry))
-    })
 
     clearButton?.toggleAttribute('data-visible', isFiltering)
     if (!hint) return
     hint.textContent = isFiltering ? describeMatches(leafEntries.filter(usesActiveTech).length) : idleHint
+  }
+
+  // The first entry that uses a picked tech holds the top-most highlight. Smooth or instant
+  // follows the page's scroll-behavior, which respects prefers-reduced-motion
+  const scrollToFirstMatch = () => {
+    leafEntries.find(usesActiveTech)?.scrollIntoView({ block: 'start' })
   }
 
   const handleFilterClick = (event: MouseEvent) => {
@@ -126,10 +131,12 @@ const techCount = groups.reduce((total, group) => total + group.items.length, 0)
     if (!tech) return
     if (activeTechs.has(tech)) {
       activeTechs.delete(tech)
-    } else {
-      activeTechs.add(tech)
+      syncFilter()
+      return
     }
+    activeTechs.add(tech)
     syncFilter()
+    scrollToFirstMatch()
   }
 
   const handleClearClick = () => {

@@ -1,9 +1,10 @@
 ---
 import { TechPills } from '../ui'
+import type { Bullet } from '../../data'
 
 type Props = {
   tech?: string[]
-  bullets?: string[]
+  bullets?: Bullet[]
 }
 
 const { tech = [], bullets = [] } = Astro.props
@@ -13,10 +14,13 @@ const { tech = [], bullets = [] } = Astro.props
 
 {
   bullets.length > 0 && (
-    <ul class="mt-4 space-y-1.5">
+    <ul class="mt-4 max-w-[68ch] space-y-2">
       {bullets.map((bullet) => (
-        <li class="relative pl-3 text-sm leading-relaxed text-pretty text-neutral-600 before:absolute before:left-0 before:text-neutral-300 before:content-['–'] dark:text-neutral-400 dark:before:text-neutral-600">
-          {bullet}
+        <li
+          data-bullet-tech={bullet.tech && JSON.stringify(bullet.tech)}
+          class="group/bullet relative pl-3 text-[0.9375rem] leading-relaxed text-pretty text-neutral-600 before:absolute before:left-0 before:text-neutral-300 before:content-['–'] dark:text-neutral-400 dark:before:text-neutral-600"
+        >
+          <span class="marker-stroke group-data-matched/bullet:marker-drawn">{bullet.text}</span>
         </li>
       ))}
     </ul>

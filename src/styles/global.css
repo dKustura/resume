@@ -52,6 +52,36 @@ html.dark body {
   color: var(--color-text-primary-dark);
 }
 
+/* The marker stroke behind a bullet that shows a tech picked in the Technologies filter */
+:root {
+  --mark: rgb(52 211 153 / 0.4);
+  --mark-ink: #022c22;
+}
+
+html.dark {
+  --mark: rgb(16 185 129 / 0.35);
+  --mark-ink: #ecfdf5;
+}
+
+/* Wraps with the text and is drawn left to right when --drawn goes from 0% to 100% */
+@utility marker-stroke {
+  --drawn: 0%;
+  box-decoration-break: clone;
+  background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 60% / var(--drawn) 88%;
+  transition:
+    background-size 0.55s cubic-bezier(0.5, 0, 0.2, 1),
+    color 0.3s;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@utility marker-drawn {
+  --drawn: 100%;
+  color: var(--mark-ink);
+}
+
 /* Theme switch: ThemeToggle animates a circular reveal of the new theme instead */
 ::view-transition-old(root),
 ::view-transition-new(root) {

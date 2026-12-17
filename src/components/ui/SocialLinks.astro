@@ -10,16 +10,14 @@ type Props = {
 type SocialLink = {
   label: string
   href: string
-  icon: 'email' | 'linkedin' | 'github'
-  isExternal: boolean
+  icon: 'linkedin' | 'github'
 }
 
 const { variant = 'text', class: className } = Astro.props
 
 const links: SocialLink[] = [
-  { label: 'Email', href: `mailto:${personal.email}`, icon: 'email', isExternal: false },
-  { label: 'LinkedIn', href: personal.linkedin, icon: 'linkedin', isExternal: true },
-  { label: 'GitHub', href: personal.github, icon: 'github', isExternal: true },
+  { label: 'LinkedIn', href: personal.linkedin, icon: 'linkedin' },
+  { label: 'GitHub', href: personal.github, icon: 'github' },
 ]
 
 const isIconOnly = variant === 'icon'
@@ -37,8 +35,8 @@ const iconClass = { 'size-4': isIconOnly, 'size-[13px]': !isIconOnly }
     links.map((link) => (
       <a
         href={link.href}
-        target={link.isExternal ? '_blank' : undefined}
-        rel={link.isExternal ? 'noopener noreferrer' : undefined}
+        target="_blank"
+        rel="noopener noreferrer"
         aria-label={isIconOnly ? link.label : undefined}
         title={isIconOnly ? link.label : undefined}
         class:list={[
@@ -50,22 +48,6 @@ const iconClass = { 'size-4': isIconOnly, 'size-[13px]': !isIconOnly }
           },
         ]}
       >
-        {link.icon === 'email' && (
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-            class:list={iconClass}
-          >
-            <rect x="2" y="4" width="20" height="16" rx="2" />
-            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-          </svg>
-        )}
         {link.icon === 'linkedin' && (
           <svg
             xmlns="http://www.w3.org/2000/svg"
