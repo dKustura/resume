@@ -4,13 +4,13 @@ export const projects: ProjectEntry[] = [
   {
     title: 'Various static sites',
     description:
-      'Website for an event planning company and a personal bookshelf website.',
+      'Sites for an event planning company and a personal bookshelf.',
     period: '2021 – Present',
     tech: ['Astro'],
   },
   {
     title: 'Codequst',
-    description: 'Own software agency website.',
+    description: 'Website for my software agency.',
     period: '2022 – Present',
     link: 'https://codequst.com',
     tech: ['Next.js', 'TypeScript', 'Tailwind CSS'],
@@ -18,13 +18,13 @@ export const projects: ProjectEntry[] = [
   {
     title: 'Nutripoint',
     description:
-      'Nutrition tracking and plan management app for nutritionists and their clients.',
+      'App for nutritionists and their clients to track nutrition and manage plans.',
     period: '2021 – 2022',
     tech: ['React', 'Redux', 'TypeScript', 'NestJS', 'Prisma', 'PostgreSQL'],
   },
   {
     title: 'Local recreational club',
-    description: 'Presentation and CMS web app for a local recreational club.',
+    description: 'Public website for the club, with a CMS for managing its content.',
     period: '2020 – 2021',
     tech: [
       'React',

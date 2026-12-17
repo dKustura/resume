@@ -6,7 +6,7 @@ export const personal: Personal = {
   title: 'Senior Software Engineer',
   // ‑ is a non-breaking hyphen, so "no-code" never splits across lines
   summary:
-    'AI-native senior software engineer with 7+ years building complex web applications in React and TypeScript, with full-stack experience in Node.js and .NET. Currently building an AI-enhanced no‑code platform — logic editors, real-time updates and CKEditor-based rich-text authoring — and working AI-first day to day with Claude Code.',
+    "AI-native senior software engineer with 7+ years of building complex web applications in React and TypeScript, plus full-stack work in Node.js and .NET. I'm currently working on an AI-enhanced no‑code platform, where I build logic editors, real-time updates and CKEditor-based rich-text authoring. Claude Code is my default tool for day-to-day work.",
   email: 'denis@codequst.com',
   linkedin: 'https://linkedin.com/in/denis-kustura',
   github: 'https://github.com/dKustura',

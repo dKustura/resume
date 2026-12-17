@@ -22,7 +22,7 @@ export const experience: ExperienceEntry[] = [
           'PostgreSQL',
         ],
         bullets: [
-          'Moved into a full-stack role, building backend services in Scala and Play Framework on PostgreSQL while continuing to own core front-end functionality of the no‑code platform.',
+          'Moved into a full-stack role. Now building backend services in Scala and Play Framework on PostgreSQL, while still owning the core front end of the no‑code platform.',
         ],
       },
       {
@@ -41,8 +41,8 @@ export const experience: ExperienceEntry[] = [
         ],
         bullets: [
           'No-code platform that lets lawyers, accountants, compliance officers, consultants, and other non-programmers build web applications.',
-          'Development and maintenance of the core front-end functionality — theming, building blocks, logic editors, authoring utilities, real-time updates, and validation.',
-          'Development of advanced rich text editing experiences on CKEditor, integrating custom interactive and dynamic components that connect document content to underlying business logic.',
+          'Built and maintained the core front end: theming, building blocks, logic editors, authoring utilities, real-time updates, and validation.',
+          'Built rich-text editing on CKEditor, with custom interactive and dynamic components that tie document content to the business logic behind it.',
         ],
       },
     ],
@@ -67,8 +67,8 @@ export const experience: ExperienceEntry[] = [
           'Cloudflare',
         ],
         bullets: [
-          'Running my own software agency, delivering client projects including a real-time, web-based IDE for a no‑code platform.',
-          'Also working on launching a product of my own.',
+          'Running my own software agency. Client work includes a real-time, web-based IDE for a no‑code platform.',
+          'Also getting a product of my own ready to launch.',
         ],
       },
     ],
@@ -91,9 +91,9 @@ export const experience: ExperienceEntry[] = [
           'Storybook',
         ],
         bullets: [
-          'A digital health platform used by hospitals to streamline patient data management and appointment workflows.',
-          'Led the frontend implementation of a Medical ID OCR scanning feature deployed on specialized hospital terminals — dedicated hardware stations that let staff digitize patient identification documents in seconds rather than entering data manually.',
-          'Developed and improved patient-facing and staff-facing dashboards, data management interfaces, and clinical forms used across hospital workflows.',
+          'Digital health platform that hospitals use to manage patient data and appointments.',
+          "Led the frontend implementation of Medical ID OCR scanning on dedicated hospital terminals. Staff scan a patient's ID at the station and it's digitized in seconds, instead of someone typing the details in by hand.",
+          'Built and improved dashboards for patients and staff, data management interfaces, and the clinical forms used in day-to-day hospital work.',
         ],
       },
     ],
@@ -117,8 +117,8 @@ export const experience: ExperienceEntry[] = [
           'Docker',
         ],
         bullets: [
-          "Built and maintained internal tools powering the company's SMS service management at a CPaaS company operating at significant scale.",
-          'Projects spanned routing, billing, analytics, and internal user configuration across one of the core product lines.',
+          'Built and maintained the internal tools used to manage SMS services at Infobip, a large CPaaS company.',
+          'Worked on routing, billing, analytics, and internal user configuration for one of the core product lines.',
         ],
       },
     ],
@@ -142,7 +142,7 @@ export const experience: ExperienceEntry[] = [
           'MySQL',
         ],
         bullets: [
-          'Built web applications delivered to automotive OEMs including Ford and Daimler/Mercedes-Benz.',
+          'Built web applications for automotive OEMs, including Ford and Daimler/Mercedes-Benz.',
           'Projects included vehicle and parts management systems, manufacturing pipeline tools, and related internal platforms.',
         ],
       },
